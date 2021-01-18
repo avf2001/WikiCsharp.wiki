@@ -42,3 +42,27 @@ Trait attribute
 IClassFixture
 
 # ParallelExecution of Tests
+
+# Theory attribute
+```csharp
+[Theory]
+[InlineData(1, true)]
+[InlineData(100, false)]
+public void TestMethod(int value, bool result)
+{
+...
+}
+
+public static class TestDataShare
+{
+  public static IEnumerable<object[]> IsOddOrEvenData {
+    get {
+      yeld return new object[] {1, true};
+      yeld return new object[] {200, false};
+    }
+  }
+}
+
+[Theory]
+[MemberData(nameof(TestDataShare.IsOddOrEvenData), MemberType = typeof(TestDataShare))]
+```
